@@ -1379,6 +1379,7 @@ export type Database = {
       can_write_org: { Args: { _org: string }; Returns: boolean }
       current_org_id: { Args: never; Returns: string }
       current_profile_id: { Args: never; Returns: string }
+      ensure_profile: { Args: { _full_name?: string }; Returns: string }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
