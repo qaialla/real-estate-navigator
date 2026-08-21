@@ -42,7 +42,7 @@ export const Route = createFileRoute("/api/public/stripe-webhook")({
             .update({
               status: "active",
               payment_method: paymentMethod,
-              amount_paid_cents: session.amount_total ?? undefined,
+              amount_paid_cents: session.amount_total ?? null,
               stripe_customer_id: typeof session.customer === "string" ? session.customer : null,
               stripe_payment_intent_id:
                 typeof session.payment_intent === "string" ? session.payment_intent : null,
