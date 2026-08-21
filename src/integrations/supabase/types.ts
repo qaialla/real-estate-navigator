@@ -303,6 +303,42 @@ export type Database = {
           },
         ]
       }
+      coupons: {
+        Row: {
+          code: string
+          created_at: string
+          discount_type: string
+          discount_value: number
+          id: string
+          is_active: boolean
+          max_redemptions: number | null
+          redeemed_count: number
+          valid_until: string | null
+        }
+        Insert: {
+          code: string
+          created_at?: string
+          discount_type?: string
+          discount_value: number
+          id?: string
+          is_active?: boolean
+          max_redemptions?: number | null
+          redeemed_count?: number
+          valid_until?: string | null
+        }
+        Update: {
+          code?: string
+          created_at?: string
+          discount_type?: string
+          discount_value?: number
+          id?: string
+          is_active?: boolean
+          max_redemptions?: number | null
+          redeemed_count?: number
+          valid_until?: string | null
+        }
+        Relationships: []
+      }
       customers: {
         Row: {
           broker_id: string | null
@@ -972,6 +1008,36 @@ export type Database = {
           },
         ]
       }
+      plans: {
+        Row: {
+          annual_price_cents: number
+          code: string
+          created_at: string
+          id: string
+          is_active: boolean
+          monthly_price_cents: number
+          name: string
+        }
+        Insert: {
+          annual_price_cents: number
+          code: string
+          created_at?: string
+          id?: string
+          is_active?: boolean
+          monthly_price_cents: number
+          name: string
+        }
+        Update: {
+          annual_price_cents?: number
+          code?: string
+          created_at?: string
+          id?: string
+          is_active?: boolean
+          monthly_price_cents?: number
+          name?: string
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           avatar_url: string | null
@@ -1202,6 +1268,79 @@ export type Database = {
           },
         ]
       }
+      subscriptions: {
+        Row: {
+          amount_paid_cents: number | null
+          coupon_id: string | null
+          created_at: string
+          current_period_end: string | null
+          current_period_start: string | null
+          id: string
+          org_id: string
+          payment_method: string | null
+          plan_id: string
+          status: string
+          stripe_checkout_session_id: string | null
+          stripe_customer_id: string | null
+          stripe_payment_intent_id: string | null
+          updated_at: string
+        }
+        Insert: {
+          amount_paid_cents?: number | null
+          coupon_id?: string | null
+          created_at?: string
+          current_period_end?: string | null
+          current_period_start?: string | null
+          id?: string
+          org_id: string
+          payment_method?: string | null
+          plan_id: string
+          status?: string
+          stripe_checkout_session_id?: string | null
+          stripe_customer_id?: string | null
+          stripe_payment_intent_id?: string | null
+          updated_at?: string
+        }
+        Update: {
+          amount_paid_cents?: number | null
+          coupon_id?: string | null
+          created_at?: string
+          current_period_end?: string | null
+          current_period_start?: string | null
+          id?: string
+          org_id?: string
+          payment_method?: string | null
+          plan_id?: string
+          status?: string
+          stripe_checkout_session_id?: string | null
+          stripe_customer_id?: string | null
+          stripe_payment_intent_id?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "subscriptions_coupon_id_fkey"
+            columns: ["coupon_id"]
+            isOneToOne: false
+            referencedRelation: "coupons"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "subscriptions_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "subscriptions_plan_id_fkey"
+            columns: ["plan_id"]
+            isOneToOne: false
+            referencedRelation: "plans"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       tasks: {
         Row: {
           assignee_id: string | null
@@ -1387,8 +1526,16 @@ export type Database = {
         }
         Returns: boolean
       }
+      increment_coupon_redemption: {
+        Args: { _coupon_id: string }
+        Returns: undefined
+      }
       is_org_admin: { Args: never; Returns: boolean }
       is_super_admin: { Args: never; Returns: boolean }
+      provision_new_organization: {
+        Args: { _full_name: string; _org_name: string }
+        Returns: string
+      }
     }
     Enums: {
       app_role:
