@@ -1,56 +1,90 @@
-# Real Estate Navigator
+# QP Imob · CRM Imobiliário Multi-tenant
 
-Quero construir o "QP Imob" — um CRM imobiliário multi-tenant com IA (AI Real Estate Sales OS), inspirado funcionalmente no Jetimob (sem copiar visual/texto/código deles), para corretores autônomos, equipes de vendas e imobiliárias.
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
+![React](https://img.shields.io/badge/React-20232A?logo=react&logoColor=61DAFB)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white)
+![Supabase](https://img.shields.io/badge/Supabase-3FCF8E?logo=supabase&logoColor=white)
+![Stripe](https://img.shields.io/badge/Stripe-635BFF?logo=stripe&logoColor=white)
+![Status](https://img.shields.io/badge/status-em%20desenvolvimento-c9a45c)
 
-Princípio central do produto: o sistema não é só um banco de dados de contatos — ele deve dizer ao corretor "o que fazer agora para aumentar a chance de fechar uma venda", com um dashboard de prioridades diárias e ações executáveis diretamente.
+CRM para corretores autônomos, equipes e imobiliárias. A proposta: além de guardar contatos, o sistema diz ao corretor **o que fazer agora para aumentar a chance de fechar uma venda**.
 
-IMPORTANTE — construa a fundação primeiro, não telas bonitas soltas. Nesta primeira etapa, quero SOMENTE:
+> **Status:** a fundação de back-end (banco de dados, segurança e permissões) está pronta. As telas estão em desenvolvimento.
 
-1. **Autenticação + multi-tenant**: cada imobiliária/corretor autônomo tem seu próprio ambiente isolado (organizations → filiais → equipes → usuários). Use Supabase Auth + Postgres com Row Level Security para isolar dados por organização.
+## Destaques técnicos
 
-2. **RBAC granular** com estes perfis: Super Admin (plataforma toda), Admin da Imobiliária, Gestor Comercial, Corretor, SDR, Marketing, Assistente (acesso limitado). Cada perfil vê só o que suas permissões liberam.
+### 🏢 Multi-tenant com isolamento real de dados
+Cada imobiliária tem seu ambiente isolado (`organizations → branches → teams → users`). O isolamento é feito **no próprio banco**, com **Row Level Security** do PostgreSQL: mesmo que o front-end erre, um corretor nunca lê os dados de outra imobiliária.
 
-3. **Modelo de dados core** (Postgres/Supabase) para: leads, contacts, customers (clientes compradores), owners (proprietários), properties (imóveis — código, título, tipo, finalidade, preço, condomínio, IPTU, localização/lat-long, área, dormitórios, suítes, vagas, características, fotos, status: ativo/reservado/negociando/vendido/alugado/inativo), pipelines e pipeline_stages (Kanban customizável por organização, com estágios padrão: Novo Lead → Primeiro Contato → Qualificando → Qualificado → Imóveis Enviados → Interessado → Visita Agendada → Visita Realizada → Negociação → Proposta → Análise → Contrato → Venda Ganha, mais Perdido/Inativo/Sem Perfil), opportunities (negociações), activities, tasks, appointments (agenda), lead_sources, lead_scores, lead_events, audit_logs.
-
-4. **CRM de Leads completo**: cadastro com nome, telefone/WhatsApp, e-mail, cidade, profissão, origem, campanha, empreendimento/imóvel de interesse, faixa de preço, entrada disponível, finalidade (compra/investimento/locação/temporada), prazo para comprar, região desejada, dormitórios, características desejadas, observações, score (0-100), temperatura (frio/morno/quente/hot — calculada, não fixa, com campo de explicação textual tipo "classificado como QUENTE porque informou orçamento compatível e intenção de compra em até 90 dias"), estágio, corretor/SDR responsável, última interação, próxima ação e data.
-
-5. **Banco de Imóveis** completo com todos os campos acima, vinculado a proprietário e corretor responsável.
-
-6. **Pipeline Kanban** arrastável, com estágios editáveis por organização.
-
-7. **Dashboard "Prioridades de Hoje"**: cards de leads recebidos hoje, leads quentes precisando contato imediato, leads aguardando follow-up, leads sem contato há +7 dias, visitas hoje, propostas abertas, negociações próximas de fechar, taxa de conversão, VGV — tudo com dados reais do banco, não mockados.
-
-8. **Tarefas e Agenda**: tarefas manuais e automáticas (ex: "Ligar para João às 14h"), recorrentes, vinculadas a leads/imóveis.
-
-9. **Central de Notificações** in-app: novo lead, lead quente, lead sem atendimento, tarefa atrasada, negociação parada.
-
-10. **Auditoria/LGPD básico**: audit_log (quem fez o quê, quando, em qual registro) e estrutura de consentimento/opt-out por lead (sem implementar disparo de mensagens ainda).
-
-11. **Seed de demonstração**: gere dados fake realistas — ~10 corretores, ~100 leads, ~50 imóveis, ~20 proprietários, oportunidades em vários estágios do pipeline, algumas tarefas e visitas agendadas — para o produto já abrir com cara de sistema real em uso.
-
-Design: visual premium, minimalista, moderno, profissional — não carregado. Priorize clareza e poucos cliques. Suporte a modo claro/escuro. Mobile-first (um corretor deve conseguir usar praticamente tudo pelo celular).
-
-NÃO implemente ainda nesta etapa: integração de WhatsApp, agente de IA conversacional, integração com Meta Ads, automações/webhooks externos, billing. Vou pedir isso nas próximas mensagens, em cima dessa fundação. Quando eu pedir essas integrações depois, elas devem nascer em estado "não conectado" com tela de configuração clara — nunca simular dados ou conexões falsas.
-
-Depois que essa fundação estiver pronta, me dê um resumo do que foi criado (schema, telas, RBAC) para eu revisar antes de pedirmos a próxima camada (WhatsApp Gateway + Agente de IA SDR + Meta Lead Ads + Follow-up inteligente).
-
-This project was built with [Lovable](https://lovable.dev).
-
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/c640f3ad-8c62-4b9e-a8e6-c90d3e15b33e).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
-
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+```sql
+CREATE POLICY leads_select ON public.leads
+  FOR SELECT TO authenticated
+  USING (public.can_read_org(org_id));
 ```
+
+### 🔐 Controle de acesso por perfil (RBAC)
+7 perfis em um `ENUM` do Postgres: Super Admin, Admin da Imobiliária, Gestor Comercial, Corretor, SDR, Marketing e Assistente. Funções como `has_role()`, `can_read_org()` e `can_write_org()` centralizam as regras e são usadas por todas as políticas.
+
+### 🗄️ Modelo de dados (22 tabelas)
+
+```mermaid
+erDiagram
+  organizations ||--o{ branches : possui
+  organizations ||--o{ profiles : tem
+  profiles ||--o{ user_roles : recebe
+  organizations ||--o{ leads : capta
+  leads ||--o{ lead_events : registra
+  leads ||--o{ lead_scores : pontua
+  leads ||--o{ opportunities : gera
+  pipelines ||--o{ pipeline_stages : contem
+  pipeline_stages ||--o{ opportunities : posiciona
+  owners ||--o{ properties : possui
+  properties ||--o{ property_photos : exibe
+  opportunities }o--|| properties : negocia
+  leads ||--o{ tasks : agenda
+  leads ||--o{ appointments : visita
+```
+
+Leads, contatos, clientes, proprietários, imóveis e fotos, funis customizáveis, oportunidades, atividades, tarefas, agenda, notificações e auditoria.
+
+### 🌡️ Leads com score e temperatura
+Cada lead tem score de 0 a 100 e temperatura (`frio`, `morno`, `quente`, `hot`), com histórico em `lead_scores` e eventos em `lead_events`.
+
+### ⚖️ LGPD e auditoria
+Tabela `audit_logs` registra quem fez o quê, quando e em qual registro, além de estrutura de consentimento e opt-out por lead.
+
+### 💳 Pagamentos
+Endpoint de webhook do Stripe (`src/routes/api/public/stripe-webhook.ts`) para assinaturas do SaaS.
+
+## Stack
+
+| Camada | Tecnologia |
+|---|---|
+| Front-end | React, TypeScript, TanStack Router/Start, Tailwind CSS, shadcn/ui |
+| Back-end | Supabase (PostgreSQL, Auth, RLS), funções SQL, triggers |
+| Pagamentos | Stripe (checkout + webhook) |
+
+## Estrutura
+
+```
+supabase/migrations/   # esquema do banco, enums, funções, RLS e triggers
+src/routes/            # rotas do app e API (webhook Stripe)
+src/integrations/      # cliente Supabase
+src/components/ui/     # componentes de interface
+```
+
+## Roadmap
+
+- [x] Autenticação e multi-tenant
+- [x] RBAC com 7 perfis
+- [x] Modelo de dados completo com RLS
+- [x] Auditoria e estrutura LGPD
+- [x] Checkout e webhook Stripe
+- [ ] Dashboard "Prioridades de Hoje"
+- [ ] Pipeline Kanban arrastável
+- [ ] Cadastro de leads e imóveis (telas)
+- [ ] Seed de demonstração
+
+---
+
+Desenvolvido por **Qaialla Pereira**, com apoio de IA (Lovable) no desenvolvimento.
