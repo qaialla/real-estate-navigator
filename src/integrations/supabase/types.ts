@@ -537,6 +537,8 @@ export type Database = {
       }
       leads: {
         Row: {
+          ai_enabled: boolean
+          ai_summary: string | null
           branch_id: string | null
           broker_id: string | null
           budget_max: number | null
@@ -557,6 +559,7 @@ export type Database = {
           id: string
           interest_property_id: string | null
           last_interaction_at: string | null
+          last_inbound_at: string | null
           name: string
           next_action: string | null
           next_action_at: string | null
@@ -576,6 +579,8 @@ export type Database = {
           whatsapp: string | null
         }
         Insert: {
+          ai_enabled?: boolean
+          ai_summary?: string | null
           branch_id?: string | null
           broker_id?: string | null
           budget_max?: number | null
@@ -596,6 +601,7 @@ export type Database = {
           id?: string
           interest_property_id?: string | null
           last_interaction_at?: string | null
+          last_inbound_at?: string | null
           name: string
           next_action?: string | null
           next_action_at?: string | null
@@ -615,6 +621,8 @@ export type Database = {
           whatsapp?: string | null
         }
         Update: {
+          ai_enabled?: boolean
+          ai_summary?: string | null
           branch_id?: string | null
           broker_id?: string | null
           budget_max?: number | null
@@ -635,6 +643,7 @@ export type Database = {
           id?: string
           interest_property_id?: string | null
           last_interaction_at?: string | null
+          last_inbound_at?: string | null
           name?: string
           next_action?: string | null
           next_action_at?: string | null
@@ -1505,6 +1514,107 @@ export type Database = {
             columns: ["profile_id"]
             isOneToOne: false
             referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      whatsapp_channels: {
+        Row: {
+          agent_name: string
+          created_at: string
+          display_phone: string | null
+          id: string
+          leadform_optin: boolean
+          market_notes: string | null
+          meta_page_id: string | null
+          org_id: string
+          phone_number_id: string
+          template_language: string
+          welcome_template: string
+        }
+        Insert: {
+          agent_name?: string
+          created_at?: string
+          display_phone?: string | null
+          id?: string
+          leadform_optin?: boolean
+          market_notes?: string | null
+          meta_page_id?: string | null
+          org_id: string
+          phone_number_id: string
+          template_language?: string
+          welcome_template?: string
+        }
+        Update: {
+          agent_name?: string
+          created_at?: string
+          display_phone?: string | null
+          id?: string
+          leadform_optin?: boolean
+          market_notes?: string | null
+          meta_page_id?: string | null
+          org_id?: string
+          phone_number_id?: string
+          template_language?: string
+          welcome_template?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "whatsapp_channels_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      whatsapp_messages: {
+        Row: {
+          author: string
+          body: string
+          created_at: string
+          direction: string
+          id: string
+          lead_id: string
+          org_id: string
+          status: string
+          wa_message_id: string | null
+        }
+        Insert: {
+          author: string
+          body: string
+          created_at?: string
+          direction: string
+          id?: string
+          lead_id: string
+          org_id: string
+          status?: string
+          wa_message_id?: string | null
+        }
+        Update: {
+          author?: string
+          body?: string
+          created_at?: string
+          direction?: string
+          id?: string
+          lead_id?: string
+          org_id?: string
+          status?: string
+          wa_message_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "whatsapp_messages_lead_id_fkey"
+            columns: ["lead_id"]
+            isOneToOne: false
+            referencedRelation: "leads"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "whatsapp_messages_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
             referencedColumns: ["id"]
           },
         ]
