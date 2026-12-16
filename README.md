@@ -9,7 +9,7 @@
 
 CRM para corretores autônomos, equipes e imobiliárias. A proposta: além de guardar contatos, o sistema diz ao corretor **o que fazer agora para aumentar a chance de fechar uma venda**.
 
-> **Status:** back-end pronto (banco, segurança, permissões) e **automação de vendas com WhatsApp + IA** funcionando em modo simulado. As telas estão em desenvolvimento.
+> **Status:** back-end pronto (banco, segurança, permissões), **automação de vendas com WhatsApp + IA** em modo simulado e as primeiras telas: login, **Prioridades de hoje**, **Conversas** (com "assumir conversa" e simulador de cliente) e **cadastro de imóvel por IA**.
 
 ## Destaques técnicos
 
@@ -99,10 +99,10 @@ src/components/ui/     # componentes de interface
 - [x] IA SDR: conversa, memória, matching de imóveis, handoff para o corretor
 - [x] Follow-up automático e opt-out
 - [x] Cadastro automático de imóvel por texto
-- [ ] Dashboard "Prioridades de Hoje"
 - [ ] Pipeline Kanban arrastável
 - [ ] Cadastro de leads e imóveis (telas)
-- [ ] Caixa de entrada de conversas no CRM
+- [x] Telas: login, Prioridades de hoje, Conversas, cadastro de imóvel por IA
+- [ ] Pipeline Kanban e ficha completa do lead
 - [ ] Disparo para listas com consentimento (Fase 2)
 
 ---

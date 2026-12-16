@@ -10,6 +10,9 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ConversasRouteImport } from './routes/conversas'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as ImoveisNovoRouteImport } from './routes/imoveis/novo'
 import { Route as ApiPublicFollowupCronRouteImport } from './routes/api/public/followup-cron'
 import { Route as ApiPublicMetaLeadsWebhookRouteImport } from './routes/api/public/meta-leads-webhook'
 import { Route as ApiPublicStripeWebhookRouteImport } from './routes/api/public/stripe-webhook'
@@ -18,6 +21,21 @@ import { Route as ApiPublicWhatsappWebhookRouteImport } from './routes/api/publi
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConversasRoute = ConversasRouteImport.update({
+  id: '/conversas',
+  path: '/conversas',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ImoveisNovoRoute = ImoveisNovoRouteImport.update({
+  id: '/imoveis/novo',
+  path: '/imoveis/novo',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiPublicFollowupCronRoute = ApiPublicFollowupCronRouteImport.update({
@@ -45,6 +63,9 @@ const ApiPublicWhatsappWebhookRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/conversas': typeof ConversasRoute
+  '/login': typeof LoginRoute
+  '/imoveis/novo': typeof ImoveisNovoRoute
   '/api/public/followup-cron': typeof ApiPublicFollowupCronRoute
   '/api/public/meta-leads-webhook': typeof ApiPublicMetaLeadsWebhookRoute
   '/api/public/stripe-webhook': typeof ApiPublicStripeWebhookRoute
@@ -52,6 +73,9 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/conversas': typeof ConversasRoute
+  '/login': typeof LoginRoute
+  '/imoveis/novo': typeof ImoveisNovoRoute
   '/api/public/followup-cron': typeof ApiPublicFollowupCronRoute
   '/api/public/meta-leads-webhook': typeof ApiPublicMetaLeadsWebhookRoute
   '/api/public/stripe-webhook': typeof ApiPublicStripeWebhookRoute
@@ -60,6 +84,9 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/conversas': typeof ConversasRoute
+  '/login': typeof LoginRoute
+  '/imoveis/novo': typeof ImoveisNovoRoute
   '/api/public/followup-cron': typeof ApiPublicFollowupCronRoute
   '/api/public/meta-leads-webhook': typeof ApiPublicMetaLeadsWebhookRoute
   '/api/public/stripe-webhook': typeof ApiPublicStripeWebhookRoute
@@ -69,6 +96,9 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/conversas'
+    | '/login'
+    | '/imoveis/novo'
     | '/api/public/followup-cron'
     | '/api/public/meta-leads-webhook'
     | '/api/public/stripe-webhook'
@@ -76,6 +106,9 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/conversas'
+    | '/login'
+    | '/imoveis/novo'
     | '/api/public/followup-cron'
     | '/api/public/meta-leads-webhook'
     | '/api/public/stripe-webhook'
@@ -83,6 +116,9 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/conversas'
+    | '/login'
+    | '/imoveis/novo'
     | '/api/public/followup-cron'
     | '/api/public/meta-leads-webhook'
     | '/api/public/stripe-webhook'
@@ -91,6 +127,9 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ConversasRoute: typeof ConversasRoute
+  LoginRoute: typeof LoginRoute
+  ImoveisNovoRoute: typeof ImoveisNovoRoute
   ApiPublicFollowupCronRoute: typeof ApiPublicFollowupCronRoute
   ApiPublicMetaLeadsWebhookRoute: typeof ApiPublicMetaLeadsWebhookRoute
   ApiPublicStripeWebhookRoute: typeof ApiPublicStripeWebhookRoute
@@ -104,6 +143,27 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/conversas': {
+      id: '/conversas'
+      path: '/conversas'
+      fullPath: '/conversas'
+      preLoaderRoute: typeof ConversasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/imoveis/novo': {
+      id: '/imoveis/novo'
+      path: '/imoveis/novo'
+      fullPath: '/imoveis/novo'
+      preLoaderRoute: typeof ImoveisNovoRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/followup-cron': {
@@ -139,6 +199,9 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ConversasRoute: ConversasRoute,
+  LoginRoute: LoginRoute,
+  ImoveisNovoRoute: ImoveisNovoRoute,
   ApiPublicFollowupCronRoute: ApiPublicFollowupCronRoute,
   ApiPublicMetaLeadsWebhookRoute: ApiPublicMetaLeadsWebhookRoute,
   ApiPublicStripeWebhookRoute: ApiPublicStripeWebhookRoute,

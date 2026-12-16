@@ -26,7 +26,7 @@ async function registrarMensagem(
   return { duplicada: false };
 }
 
-async function enviarEMemorizar(orgId: string, leadId: string, para: string, texto: string, autor: Autor) {
+export async function enviarEMemorizar(orgId: string, leadId: string, para: string, texto: string, autor: Autor) {
   const canal = await canalDaOrg(orgId);
   const envio = await gatewayPara(canal?.phone_number_id ?? null).enviarTexto(para, texto);
   await registrarMensagem(orgId, leadId, "saida", autor, texto, envio.waMessageId, envio.status);

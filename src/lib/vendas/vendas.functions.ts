@@ -48,3 +48,26 @@ export const simularMensagemCliente = createServerFn({ method: "POST" })
     const { responderCliente } = await import("./motor.server");
     return responderCliente(lead.org_id, lead.id, data.texto, null);
   });
+
+// O corretor responde o cliente pelo CRM. Fica registrado como "corretor".
+export const enviarMensagemCorretor = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((input: { leadId: string; texto: string }) => {
+    if (!input?.leadId || !input?.texto?.trim()) throw new Error("leadId e texto são obrigatórios");
+    return { leadId: input.leadId, texto: input.texto.trim().slice(0, 4000) };
+  })
+  .handler(async ({ data, context }) => {
+    const { data: lead } = await context.supabase
+      .from("leads").select("id, org_id, whatsapp, opted_out, last_inbound_at").eq("id", data.leadId).maybeSingle();
+    if (!lead) throw new Error("Lead não encontrado.");
+    if (!lead.whatsapp) throw new Error("Lead sem WhatsApp cadastrado.");
+    if (lead.opted_out) throw new Error("O cliente pediu para não receber mensagens.");
+    // Regra da Meta: texto livre só até 24h após a última mensagem do cliente.
+    if (!lead.last_inbound_at || Date.now() - Date.parse(lead.last_inbound_at) > 86_400_000) {
+      throw new Error("Fora da janela de 24h do WhatsApp: o cliente precisa responder antes, ou use um modelo aprovado.");
+    }
+    const { enviarEMemorizar } = await import("./motor.server");
+    const envio = await enviarEMemorizar(lead.org_id, lead.id, lead.whatsapp, data.texto, "corretor");
+    if (envio.status === "falhou") throw new Error(`WhatsApp recusou o envio: ${envio.erro ?? "erro desconhecido"}`);
+    return envio;
+  });
